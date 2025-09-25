@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Asistencia registrada</title>
+</head>
+<body>
+  <h1>Registro exitoso</h1>
+  {% if messages %}
+    <ul>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>La asistencia se ha guardado correctamente.</p>
+  {% endif %}
+  <p><a href="{% url 'asistencia:nuevo' %}">Registrar otra</a></p>
+  <p><a href="{% url 'admin:index' %}">Panel de administración</a></p>
+</body>
+</html>

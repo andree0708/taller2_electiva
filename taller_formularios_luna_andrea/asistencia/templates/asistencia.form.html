@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Registro de asistencia</title>
+</head>
+<body>
+  <h1>Registro de asistencia</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+  </form>
+  <p><a href="{% url 'admin:index' %}">Ir al Admin</a></p>
+</body>
+</html>

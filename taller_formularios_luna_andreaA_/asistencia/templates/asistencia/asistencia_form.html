@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de asistencia</title>
+  <style>
+    :root {
+      --blue-50: #f0f7ff;
+      --blue-100: #d6eaff;
+      --blue-200: #b9dcff;
+      --blue-400: #5aa8f0;
+      --blue-600: #1f7bd8;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cfe3ff;
+    }
+
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--blue-50), #ffffff 60%);
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .title {
+      font-size: 32px;
+      margin: 0 0 16px;
+    }
+
+    .agenda {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(31, 123, 216, 0.08);
+      overflow: hidden;
+    }
+
+    .agenda__header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: linear-gradient(180deg, var(--blue-100), var(--blue-50));
+      border-bottom: 1px solid var(--border);
+    }
+    .agenda__tab {
+      width: 14px; height: 24px; border-radius: 4px;
+      background: var(--blue-200);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.04);
+    }
+    .agenda__title { font-weight: 600; color: var(--muted); }
+
+    .agenda__body { padding: 20px; }
+
+    form { display: grid; gap: 16px; }
+
+    .field { display: grid; gap: 8px; }
+    .field label { font-weight: 600; color: var(--muted); }
+
+    input[type="text"], input[type="email"], input[type="date"], input[type="time"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--blue-400); box-shadow: 0 0 0 3px rgba(90,168,240,0.25); }
+
+    .checkbox { display: flex; align-items: center; gap: 10px; }
+
+    button[type="submit"] {
+      appearance: none;
+      border: 0;
+      background: linear-gradient(180deg, var(--blue-400), var(--blue-600));
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(31,123,216,0.25);
+    }
+    button[type="submit"]:hover { filter: brightness(1.05); }
+
+    .links { display: flex; gap: 16px; margin-top: 8px; }
+    .links a { color: var(--blue-600); text-decoration: none; font-weight: 600; }
+
+    /* Errores */
+    .errors {
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-left: 6px solid #ef4444;
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+
+    /* Ajuste para los p de {{ form.as_p }} */
+    .agenda__body form > p { margin: 0; }
+    .agenda__body form > p + p { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 class="title">Registro de asistencia</h1>
+    {% if form.errors %}
+      <div class="errors">
+        <strong>Por favor corrige los errores:</strong>
+        {{ form.errors }}
+      </div>
+    {% endif %}
+
+    <section class="agenda">
+      <header class="agenda__header">
+        <div class="agenda__tab"></div>
+        <div class="agenda__tab"></div>
+        <div class="agenda__tab"></div>
+        <span class="agenda__title">Agendado • Datos de asistencia</span>
+      </header>
+      <div class="agenda__body">
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit">Guardar</button>
+        </form>
+        <div class="links">
+          <a href="{% url 'asistencia:index' %}">Volver al inicio</a>
+          <a href="{% url 'admin:index' %}">Ir al Admin</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
+
