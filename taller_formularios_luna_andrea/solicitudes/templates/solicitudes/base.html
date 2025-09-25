@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Solicitudes{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'solicitudes/styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="brand" href="/">Taller Formularios</a>
+            <ul class="nav">
+                <li><a href="/solicitudes/nuevo/">Nueva solicitud</a></li>
+                <li><a href="/admin/">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer container">
+        <small>Proyecto de taller — Django</small>
+    </footer>
+</body>
+</html>
+
+

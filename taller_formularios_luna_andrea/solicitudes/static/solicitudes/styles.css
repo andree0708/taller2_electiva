@@ -1,0 +1,62 @@
+:root {
+  --bg: #e6f3ff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --border: #e5e7eb;
+  --agenda-line: #d7e9ff;
+  --agenda-paper: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+.container { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+.navbar { background: white; border-bottom: 1px solid var(--border); }
+.navbar .brand { font-weight: 700; color: var(--text); text-decoration: none; }
+.navbar .nav { list-style: none; display: flex; gap: 16px; margin: 0; padding: 12px 0; }
+.navbar .nav a { text-decoration: none; color: var(--muted); }
+.navbar .nav a:hover { color: var(--primary); }
+
+main.container { padding: 24px 16px 40px; }
+
+/* Estilo tipo agenda */
+form {
+  background: var(--agenda-paper);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 28px,
+    var(--agenda-line) 28px 29px
+  );
+}
+/* margen de campos siguiendo las líneas */
+form p { margin: 0 0 12px; }
+form label { display: block; font-weight: 600; margin-bottom: 6px; }
+form input, form select, form textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+form button { background: var(--primary); color: white; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+form button:hover { opacity: .95; }
+
+.footer { color: var(--muted); padding: 24px 16px; }
+
+/* Encabezado tipo cuaderno para el título */
+h1 {
+  margin-top: 0;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(37,99,235,.12), rgba(37,99,235,.08));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* Tip: Mostrar ejemplo junto al campo de fecha sin tocar el template */
+label[for="id_fecha"]::after {
+  content: " (formato: AAAA-MM-DD, ej. 2025-09-25)";
+  font-weight: 400;
+  color: var(--muted);
+}
+

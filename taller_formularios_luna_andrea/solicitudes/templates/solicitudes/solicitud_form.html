@@ -1,0 +1,17 @@
+{% extends 'solicitudes/base.html' %}
+
+{% block title %}Nueva solicitud{% endblock %}
+
+{% block content %}
+<h1>Registro de solicitud</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar</button>
+    <a href="/" style="margin-left:8px;">Inicio</a>
+    <a href="/solicitudes/success/" style="margin-left:8px;">Ver confirmación</a>
+</form>
+{% endblock %}
+
+
+
